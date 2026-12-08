@@ -16,6 +16,13 @@ export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  const fillDemo = (demoEmail, demoPassword) => {
+    setMode('login');
+    setError('');
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -141,6 +148,36 @@ export default function LoginPage() {
             {loading ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
           </button>
         </form>
+
+        <div
+          style={{
+            marginTop: '16px',
+            paddingTop: '12px',
+            borderTop: '1px solid #e2e8f0',
+            fontSize: '0.85rem',
+            color: '#475569',
+          }}
+        >
+          <p style={{ marginBottom: '8px', fontWeight: 600 }}>Quick Fill Demo Credentials:</p>
+          <div style={{ display: 'flex', gap: '8px' }}>
+            <button
+              type="button"
+              className="btn"
+              style={{ flex: 1, background: '#e2e8f0', color: '#0f172a' }}
+              onClick={() => fillDemo('keyur@swiftparcel.in', 'Customer@123')}
+            >
+              Fill Customer
+            </button>
+            <button
+              type="button"
+              className="btn"
+              style={{ flex: 1, background: '#dbeafe', color: '#1e40af' }}
+              onClick={() => fillDemo('agent@swiftparcel.in', 'Agent@123')}
+            >
+              Fill Agent
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

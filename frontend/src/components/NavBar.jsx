@@ -12,7 +12,7 @@ export default function NavBar() {
 
   return (
     <nav className="navbar">
-      <Link to={token ? '/my-parcels' : '/'} className="navbar-brand">
+      <Link to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'} className="navbar-brand">
         SwiftParcel
       </Link>
 
@@ -34,14 +34,9 @@ export default function NavBar() {
               </>
             )}
             {role === 'agent' && (
-              <>
-                <Link to="/agent" className="nav-link">
-                  Agent Panel
-                </Link>
-                <Link to="/my-parcels" className="nav-link">
-                  My Parcels
-                </Link>
-              </>
+              <Link to="/agent" className="nav-link">
+                Agent Panel
+              </Link>
             )}
             <span className="user-pill">
               {customer?.name} ({role})
