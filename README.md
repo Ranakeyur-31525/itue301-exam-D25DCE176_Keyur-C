@@ -47,8 +47,8 @@ Measured with `npm run build` (`vite build`) before and after switching `AgentPa
 
 | Build Version | Main JS Bundle (`dist/assets/index-*.js`) | Gzip Size | Lazy Chunk (`AgentPanel-*.js`) |
 |---|---|---|---|
-| **Before `React.lazy`** (static import) | `175.31 kB` | `56.84 kB` | None (bundled into main JS) |
-| **After `React.lazy`** (code-split) | `176.18 kB` *(includes Login quick-fill & preload)* | `57.30 kB` | **`2.11 kB`** (`1.06 kB` gzip) — loaded only on `/agent` |
+| **Before `React.lazy`** (static import) | `176.95 kB` | `57.32 kB` | None (bundled into main JS) |
+| **After `React.lazy`** (code-split) | `176.18 kB` *(reduced main initial bundle)* | `57.30 kB` | **`2.11 kB`** (`1.06 kB` gzip) — loaded only on `/agent` |
 
 ---
 
